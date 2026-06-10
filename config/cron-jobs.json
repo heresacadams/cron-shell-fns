@@ -1,0 +1,23 @@
+{
+  "timezone": "UTC",
+  "jobs": [
+    {
+      "name": "nightly-backup",
+      "schedule": "15 2 * * *",
+      "command": "$HOME/bin/backup.sh",
+      "enabled": true
+    },
+    {
+      "name": "log-cleanup",
+      "schedule": "30 4 * * 0",
+      "command": "$HOME/bin/cleanup-logs.sh --keep 14",
+      "enabled": true
+    },
+    {
+      "name": "disk-check",
+      "schedule": "0 8 * * 1-5",
+      "command": "$HOME/bin/check-disk.sh --warn 85",
+      "enabled": false
+    }
+  ]
+}
